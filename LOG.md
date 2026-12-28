@@ -26,6 +26,7 @@ ai-learning-log/
 - **ruff**: formats code and catches errors (like Prettier + ESLint)
 - **pytest**: runs `test_*.py` and `*_test.py` files, and the `test*` functions in them
 - **python-dotenv**: loads `.env`
+- **Ollama**: runs LLMs locally (installed globally, not in the project)
 
 ### Commands
 
@@ -36,4 +37,25 @@ ai-learning-log/
 - `uv run pytest`: run the tests
 - `uv run ruff check .`: find errors
 - `uv run ruff format .`: format the code
+- `ollama run qwen3.5:2b`: chat with a local model (`/clear` resets the chat, `/bye` exits)
 - `git check-ignore -v .env`: check that `.env` is ignored
+
+### What I learned
+
+Watched: Karpathy, "Deep Dive into LLMs like ChatGPT" (first hour)
+
+- A model predicts the next token, one at a time, until it outputs an end token or fills the context
+- A token is a number that stands for a word or part of a word
+- A base model only continues text ("super expensive sentence generator"); ChatGPT is a base model trained further on conversations, so it acts like an assistant
+
+Tried `qwen3.5:2b` on my laptop:
+
+- It didn't know who I am and said so instead of making something up
+- It stopped mid-sentence: it filled the whole 4096-token context, most likely with thinking
+- Serbian was understandable, but with a few misspelled words
+
+### Problems solved
+
+- Ollama crashed with `CUDA error: shared object initialization failed`; worked after setting `CUDA_MODULE_LOADING=EAGER`
+
+Next (ONE thing): Deep Dive part 2 (1:01–2:07)
