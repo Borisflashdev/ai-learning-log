@@ -58,4 +58,18 @@ Tried `qwen3.5:2b` on my laptop:
 
 - Ollama crashed with `CUDA error: shared object initialization failed`; worked after setting `CUDA_MODULE_LOADING=EAGER`
 
-Next (ONE thing): Deep Dive part 2 (1:01–2:07)
+## Week 1 — Day 2 (2026-12-30)
+
+Watched: Karpathy, "Deep Dive into LLMs like ChatGPT" (up to 2:07)
+
+### What I learned
+
+- **Post-training**: the base model is trained further on example conversations written to follow labeling guidelines, so ChatGPT imitates what a good human labeler would answer
+- **Hallucinations**: the model imitates confident answers even when it doesn't know. Fixes: train it on examples where the right answer is "I don't know", or let it use tools like web search
+- **Knowledge vs. working memory**: parameters are a vague recollection, the context window is working memory. Pasting the text into the prompt works better than relying on the model's memory
+- **Knowledge of self**: a model has no real sense of who it is; it says what its training data or system prompt tells it
+- **Tokens to think**: each token gets only a limited amount of computation, so the model needs to work step by step. For math and counting, letting it use code is safer
+- **Spelling**: the model sees tokens, not letters, so it struggles with tasks like counting the letters in a word
+- **Jagged intelligence**: it can solve hard problems and still fail at simple ones (like comparing 9.11 and 9.9), so always check the output
+
+Next (ONE thing): Deep Dive part 3 (2:07–3:31), reinforcement learning
